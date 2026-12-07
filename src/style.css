@@ -124,3 +124,13 @@
 .studio-preview-paper{max-width:1000px;margin:0 auto;background:#fbfaf6;border:1px solid #e3dfd5;padding:clamp(24px,5vw,60px);max-height:900px;overflow:auto;box-shadow:0 10px 35px rgba(30,35,28,.045)}
 .studio-preview-paper>.editorial-render{margin-top:28px}
 @media(max-width:700px){.report-detail{padding:55px 20px 30px}.editorial-render{font-size:13px}.editorial-render .editorial-lead{padding:15px}.editorial-table th,.editorial-table td{padding:10px}}
+
+/* Ranking pagination and restrained editorial title scale */
+.ranking-pagination{display:flex;justify-content:center;align-items:center;gap:22px;padding:26px 0 34px;border-bottom:1px solid #dedbd1;color:#55594f;font-size:11px}
+.ranking-pagination>span{text-align:center;min-width:125px;font-variant-numeric:tabular-nums}
+.ranking-pagination small{display:block;margin-top:4px;color:#929187;font-size:9px}
+.ranking-pagination button{min-width:66px;padding:9px 13px;border:1px solid #d8d5cb;background:#fbfaf6;color:#34382f;font-size:10px;cursor:pointer}
+.ranking-pagination button:disabled{opacity:.35;cursor:default}
+.report-detail>h2{max-width:790px;font-size:clamp(22px,2.7vw,30px);line-height:1.38;letter-spacing:-.035em;margin:15px auto 18px}
+.report-detail>p{font-size:13px}
+@media(max-width:600px){.ranking-pagination{gap:12px}.ranking-pagination button{min-width:58px}}

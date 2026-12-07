@@ -1,7 +1,8 @@
 import type {ReactNode} from "react";
 
+function decodeText(value:string){return value.replace(/\\([\\*_#])/g,"$1").replace(/&#(x[0-9a-f]+|[0-9]+);/gi,(_,n)=>String.fromCharCode(parseInt(n[0].toLowerCase()==="x"?n.slice(1):n,n[0].toLowerCase()==="x"?16:10))).replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">");}
 function inline(source:string):ReactNode[]{
- const text=source.replace(/\s{2,}$/,""),parts:ReactNode[]=[];
+ const text=decodeText(source).replace(/\s{2,}$/,""),parts:ReactNode[]=[];
  const re=/(\[[^\]]+\]\(https?:\/\/[^)\s]+\)|\*{2,3}[^*\n]+\*{2,3}|_{2}[^_\n]+_{2}|(?<!\*)\*[^*\n]+\*(?!\*)|(?<!_)_[^_\n]+_(?!_)|\x60[^\x60\n]+\x60)/g;
  let last=0,m:RegExpExecArray|null,index=0;
  while((m=re.exec(text))){
@@ -24,7 +25,7 @@ const isRule=(s:string)=>/^\s*(?:-{3,}|_{3,}|\*{3,})\s*$/.test(s);
 const isTableRule=(s:string)=>/^\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(s);
 const cells=(s:string)=>s.trim().replace(/^\|/,"").replace(/\|$/,"").split("|").map(x=>x.trim().replace(/^:?-{3,}:?$/,""));
 export default function Editorial({body,title}:{body:string;title?:string}){
- const normalized=String(body||"").replace(/\r/g,"").replace(/\\n/g,"\n");
+ const normalized=decodeText(String(body||"")).replace(/\r/g,"").replace(/\\n/g,"\n");
  const lines=normalized.split("\n"),nodes:ReactNode[]=[];let i=0,key=0,paragraphs=0;
  const addParagraph=(parts:string[])=>{if(!parts.length)return;nodes.push(<p className={paragraphs++===0?"editorial-lead":""} key={key++}>{parts.map((x,n)=><span key={n}>{n>0?" ":""}{inline(x)}</span>)}</p>)};
  while(i<lines.length){
