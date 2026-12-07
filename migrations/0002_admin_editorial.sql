@@ -1,0 +1,2 @@
+CREATE TABLE IF NOT EXISTS editorial_posts(id TEXT PRIMARY KEY,title TEXT NOT NULL,kind TEXT NOT NULL DEFAULT 'article',summary TEXT NOT NULL DEFAULT '',body TEXT NOT NULL DEFAULT '',status TEXT NOT NULL DEFAULT 'draft',created_at TEXT NOT NULL,updated_at TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS idx_editorial_posts_status ON editorial_posts(status,updated_at DESC);
