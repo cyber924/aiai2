@@ -2,7 +2,7 @@ import type {ReactNode} from "react";
 
 function inline(text:string):ReactNode[]{
  const parts:ReactNode[]=[];const re=/\*\*\*(.+?)\*\*\*|\*\*(.+?)\*\*|__(.+?)__|(?<!\*)\*([^*\n]+)\*(?!\*)|_(.+?)_|\`([^\`]+)\`/g;let last=0,m:RegExpExecArray|null;
- while((m=re.exec(text))){if(m.index>last)parts.push(text.slice(last,m.index));const value=m[1]||m[2]||m[3]||m[4]||m[5]||m[6];if(m[1])parts.push(<strong><em>{value}</em></strong>);else if(m[2]||m[3])parts.push(<strong>{value}</strong>);else if(m[4]||m[5])parts.push(<em>{value}</em>);else parts.push(<code>{value}</code>);last=re.lastIndex}
+ while((m=re.exec(text))){if(m.index>last)parts.push(text.slice(last,m.index));const value=m[1]||m[2]||m[3]||m[4]||m[5]||m[6];if(m[1]||m[2])parts.push(<strong>{value}</strong>);else if(m[3]||m[4])parts.push(<em>{value}</em>);else parts.push(<code>{value}</code>);last=re.lastIndex}
  if(last<text.length)parts.push(text.slice(last));return parts;
 }
 export default function Editorial({body,title}:{body:string;title?:string}){
