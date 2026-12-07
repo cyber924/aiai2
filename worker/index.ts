@@ -2,16 +2,16 @@ interface Env{DB:D1Database;ASSETS:Fetcher}
 const j=(v:unknown,s=200)=>new Response(JSON.stringify(v),{status:s,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store"}}),now=()=>new Date().toISOString(),uid=()=>crypto.randomUUID();
 function norm(v:string){try{const u=new URL(v);u.hash="";u.search="";u.hostname=u.hostname.toLowerCase().replace(/^www\./,"");u.pathname=u.pathname.replace(/\/$/,"");return u.toString().toLowerCase()}catch{return""}}function domain(v:string){try{return new URL(v).hostname.toLowerCase().replace(/^www\./,"")}catch{return""}}function slug(v:string){return v.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,65)||uid().slice(0,8)}
 function feed(xml:string){
-  const blocks=xml.match(new RegExp("<(item|entry)\\\\b[\\\\s\\\\S]*?<\\\\/(?:item|entry)>","gi"))||[];
+  const blocks=xml.match(/<(item|entry)\b[\s\S]*?<\/(?:item|entry)>/gi)||[];
   return blocks.slice(0,100).map(block=>{
     const value=(tag:string)=>{
-      const match=block.match(new RegExp("<"+tag+"(?:\\\\s[^>]*)?>([\\\\s\\\\S]*?)</"+tag+">","i"));
-      return (match?.[1]||"").replace(new RegExp("<!\\\\[CDATA\\\\[|\\\\]\\\\]>","g"),"").replace(/<[^>]+>/g," ").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").trim();
+      const match=block.match(new RegExp("<"+tag+"(?:\\s[^>]*)?>([\\s\\S]*?)</"+tag+">","i"));
+      return (match?.[1]||"").replace(/<!\[CDATA\[/g,"").replace(/\]\]>/g,"").replace(/<[^>]+>/g," ").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").trim();
     };
-    const atom=block.match(new RegExp("<link\\\\b[^>]*href=[\\\"']([^\\\"']+)[\\\"']","i"))?.[1];
+    const atom=block.match(/<link\b[^>]*href=["']([^"']+)["']/i)?.[1];
     const link=atom||value("link");
     return {title:value("title"),url:link,description:value("description")||value("summary")||value("content")};
-  }).filter(item=>item.title&&/^https?:\\/\\//i.test(item.url));
+  }).filter(item=>item.title&&/^https?:\/\//i.test(item.url));
 }
 async function discover(env:Env){const run=uid(),start=now();await env.DB.prepare("INSERT INTO discovery_runs(id,started_at) VALUES(?,?)").bind(run,start).run();const src=await env.DB.prepare("SELECT * FROM discovery_sources WHERE enabled=1").all<any>();let found=0,dupes=0,checked=0;const errors:string[]=[];for(const s of src.results||[]){checked++;try{const r=await fetch(s.feed_url,{headers:{"user-agent":"AIAI2-Discovery/1.0","accept":"application/rss+xml,application/atom+xml,application/xml"},signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error("HTTP "+r.status);for(const x of feed(await r.text())){const url=norm(x.url),d=domain(url);if(!url||!d)continue;const fp=d+"|"+slug(x.title);const exists=await env.DB.prepare("SELECT id FROM services WHERE domain=? UNION SELECT id FROM discovery_candidates WHERE domain=? OR fingerprint=? LIMIT 1").bind(d,d,fp).first();if(exists){dupes++;continue}await env.DB.prepare("INSERT INTO discovery_candidates(id,name,url,domain,description,source_url,discovery_method,fingerprint,confidence,status,first_seen_at,last_seen_at) VALUES(?,?,?,?,?,?, 'rss',?,0.45,'pending',?,?)").bind(uid(),x.title.slice(0,180),url,d,x.description.slice(0,1200),s.name,fp,now(),now()).run();found++}}catch(e){errors.push(s.name+": "+String(e))}}await env.DB.prepare("UPDATE discovery_runs SET finished_at=?,sources_checked=?,candidates_found=?,duplicates_skipped=?,errors=? WHERE id=?").bind(now(),checked,found,dupes,errors.join("\n")||null,run).run();return{run,sources_checked:checked,candidates_found:found,duplicates_skipped:dupes,errors}}
 async function ranking(env:Env){const date=now().slice(0,10),r=await env.DB.prepare("SELECT * FROM services WHERE status='active'").all<any>(),groups=new Map<string,any[]>();for(const x of r.results||[]){const a=groups.get(x.category)||[],score=Number(x.quality_score||0)*.45+Number(x.popularity_score||0)*.35+Number(x.user_rating||0)*4;a.push({...x,score});groups.set(x.category,a)}for(const[c,a]of groups){a.sort((x,y)=>y.score-x.score);for(let i=0;i<a.length;i++)await env.DB.prepare("INSERT OR REPLACE INTO ranking_snapshots(service_id,category,rank,score,snapshot_date) VALUES(?,?,?,?,?)").bind(a[i].id,c,i+1,a[i].score,date).run()}}
