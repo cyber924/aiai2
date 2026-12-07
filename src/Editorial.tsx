@@ -2,12 +2,12 @@ import type {ReactNode} from "react";
 
 function inline(text:string):ReactNode[]{
  const parts:ReactNode[]=[];const re=/\*\*\*(.+?)\*\*\*|\*\*(.+?)\*\*|__(.+?)__|(?<!\*)\*([^*\n]+)\*(?!\*)|_(.+?)_|\`([^\`]+)\`/g;let last=0,m:RegExpExecArray|null;
- while((m=re.exec(text))){if(m.index>last)parts.push(text.slice(last,m.index));const value=m[1]||m[2]||m[3]||m[4]||m[5]||m[6];if(m[1]||m[2])parts.push(<strong>{value}</strong>);else if(m[3]||m[4])parts.push(<em>{value}</em>);else parts.push(<code>{value}</code>);last=re.lastIndex}
+ const parts:ReactNode[]=[];const re=/\*\*\*(.+?)\*\*|\*\*\*(.+?)\*\*\*|\*\*(.+?)\*\*|__(.+?)__|(?<!\*)\*([^*\n]+)\*(?!\*)|_(.+?)_|`([^`]+)`/g;let last=0,m:RegExpExecArray|null; while((m=re.exec(text))){if(m.index>last)parts.push(text.slice(last,m.index));const value=m[1]||m[2]||m[3]||m[4]||m[5]||m[6]||m[7];if(m[1]||m[2]||m[3]||m[4])parts.push(<strong>{value}</strong>);else if(m[5]||m[6])parts.push(<em>{value}</em>);else parts.push(<code>{value}</code>);last=re.lastIndex}
  if(last<text.length)parts.push(text.slice(last));return parts;
 }
 export default function Editorial({body,title}:{body:string;title?:string}){
  const lines=String(body||"").replace(/\r/g,"").split("\n"),nodes:ReactNode[]=[];let i=0,key=0;
- const isHr=(s:string)=>/^\s*(?:---+|___+|\*\s*)\s*$/.test(s);
+ const isHr=(s:string)=>/^\s*(?:---+|___+|\*{3,}\s*)\s*$/.test(s);
  while(i<lines.length){const raw=lines[i],s=raw.trim();if(!s){i++;continue}
   if(isHr(s)){nodes.push(<hr key={key++}/>);i++;continue}
   const h=s.match(/^(#{1,6})\s+(.+)$/);if(h){const text=h[2].replace(/\s+#+$/,"").trim();if(!(h[1].length===1&&title&&text.toLowerCase()===title.trim().toLowerCase())){const Tag=("h"+Math.min(h[1].length+1,4)) as "h2"|"h3"|"h4";nodes.push(<Tag className={h[1].length===1?"editorial-section-title":"editorial-subtitle"} key={key++}>{inline(text)}</Tag>)}i++;continue}
