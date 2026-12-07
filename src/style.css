@@ -3,3 +3,47 @@
 
 .account-links{display:flex;align-items:center;gap:8px;margin-left:auto}.account-links a{font-size:11px;text-decoration:none;color:inherit;border:1px solid currentColor;padding:8px 12px;white-space:nowrap}.account-links a:last-child{background:#252b24;color:#fff;border-color:#252b24}
 @media(max-width:640px){.account-links{margin-left:0}.account-links a{padding:7px 9px}}
+
+
+/* AIAI admin layout refinement — isolate admin sidebar from public floating notice */
+.adm-shell{display:grid!important;grid-template-columns:248px minmax(0,1fr)!important;min-height:100vh;width:100%;background:#f4f3ee;color:#252923}
+.adm-shell>.adm-side{position:sticky!important;inset:0 auto auto 0!important;bottom:auto!important;width:248px;height:100vh;min-height:100vh;overflow-y:auto;background:#222720;color:#f4f2eb;padding:25px 17px 20px;display:flex;flex-direction:column;gap:6px;z-index:5}
+.adm-side .adm-brand{display:flex;align-items:center;gap:11px;margin:0 0 32px;padding:0 7px 24px;border-bottom:1px solid #41463e;font-size:17px;letter-spacing:.2px}
+.adm-side .adm-brand i{flex:0 0 38px}
+.adm-side .adm-brand small{margin-top:4px;font-size:8px;letter-spacing:1.2px;color:#a9aa9f}
+.adm-side>button{width:100%;min-height:42px;padding:11px 12px;border:0;border-left:2px solid transparent;background:transparent;color:#c9cbc2;display:flex;align-items:center;gap:11px;text-align:left;font-size:12px;transition:background .15s,color .15s}
+.adm-side>button:hover{background:#30362e;color:#fff}
+.adm-side>button.active{background:#363d34;border-left-color:#bd614c;color:#fff}
+.adm-side>button:last-child{margin-top:auto;border-top:1px solid #41463e;padding-top:17px}
+.adm-shell>.adm-main{min-width:0;width:100%;max-width:none;padding:34px clamp(22px,4vw,64px) 60px}
+.adm-main>header{height:auto;min-height:76px;padding:0 0 22px;margin:0 0 26px;border-bottom:1px solid #dcd9cf;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.adm-main header small{font-size:9px;letter-spacing:1.5px}
+.adm-main header h1{margin:8px 0 0;font-size:25px;line-height:1.25;letter-spacing:-.6px;font-weight:700;color:#252923}
+.adm-main>header>button{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;background:#fbfaf6;border:1px solid #d9d6cc;color:#4d5148;font-size:11px}
+.adm-cards{grid-template-columns:repeat(5,minmax(0,1fr));gap:13px;margin:0 0 20px}
+.adm-cards article{min-height:112px;padding:18px 19px;background:#fbfaf6;border:1px solid #e4e1d8;display:flex;flex-direction:column;justify-content:space-between}
+.adm-cards article small{font-size:10px;color:#85867c;letter-spacing:.2px}
+.adm-cards article b{font:600 29px Manrope,'Noto Sans KR',sans-serif;color:#252923}
+.adm-panel{margin:0 0 20px;padding:25px 26px;background:#fbfaf6;border:1px solid #e3e0d7;box-shadow:0 2px 8px rgba(35,39,32,.025)}
+.adm-panel h2{margin:0 0 10px;font-size:17px;letter-spacing:-.3px}
+.adm-panel h3{margin:26px 0 12px;font-size:13px}
+.adm-panel p{font-size:11px;line-height:1.8;color:#77796f}
+.adm-primary{min-height:38px;padding:10px 16px;background:#252b24;color:#fff;border:1px solid #252b24;font-size:11px}
+.adm-primary:hover{background:#394236}
+.adm-primary:disabled{opacity:.55;cursor:wait}
+.adm-table-wrap{width:100%;overflow-x:auto;margin-top:18px}
+.adm-panel table{min-width:680px;width:100%;border-collapse:collapse;font-size:11px}
+.adm-panel th{padding:12px 13px;background:#f2f0e9;color:#74766d;font-weight:600;letter-spacing:.2px}
+.adm-panel td{padding:13px;border-bottom:1px solid #e9e6de;color:#44483f;max-width:280px}
+.adm-panel tbody tr:hover{background:#f7f5ef}
+.adm-panel td button{margin:2px;padding:7px 9px;border:1px solid #dcd8ce;background:#fff;color:#44483f}
+.adm-source-form{grid-template-columns:minmax(150px,1fr) minmax(240px,2fr) auto;gap:10px}
+.adm-source-form input,.adm-generator select,.adm-generator textarea,.adm-draft textarea{border:1px solid #dcd8ce;background:#fff;padding:12px 13px;font:12px Manrope,'Noto Sans KR',sans-serif;color:#30342d}
+.adm-generator{max-width:100%;gap:12px}
+.adm-generator select{max-width:360px}
+.adm-generator textarea,.adm-draft textarea{width:100%;resize:vertical;line-height:1.8}
+.adm-draft{margin-top:24px;padding-top:20px;border-top:1px solid #e2dfd6}
+.adm-error,.adm-note{font-size:11px;padding:12px 15px;margin:0 0 16px}
+.adm-loading{min-height:100vh;display:grid;place-content:center;background:#f4f3ee;color:#4e5149;font-size:12px}
+@media(max-width:1050px){.adm-shell{grid-template-columns:218px minmax(0,1fr)!important}.adm-shell>.adm-side{width:218px}.adm-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.adm-shell>.adm-main{padding:26px 24px 50px}}
+@media(max-width:700px){.adm-shell{display:block!important}.adm-shell>.adm-side{position:relative!important;width:100%;height:auto;min-height:0;padding:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.adm-side .adm-brand{grid-column:1/-1;margin:0 0 8px;padding:0 5px 12px}.adm-side>button{min-height:40px;font-size:11px}.adm-side>button:last-child{margin-top:0;border-top:0;padding-top:11px}.adm-shell>.adm-main{padding:20px 14px 40px}.adm-main>header{min-height:65px}.adm-main header h1{font-size:21px}.adm-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.adm-cards article{min-height:94px;padding:14px}.adm-cards article b{font-size:24px}.adm-panel{padding:18px 14px}.adm-source-form{grid-template-columns:1fr}.adm-panel table{min-width:620px}}
