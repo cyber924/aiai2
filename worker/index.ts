@@ -36,7 +36,7 @@ if(p==="/api/admin/generate"&&req.method==="POST"){if(!e.GEMINI_API_KEY)return j
 if(kind==="chatgpt_guide"&&!extra){
  const officialUrl="https://help.openai.com/ko-kr/articles/6825453-chatgpt-release-notes";
  try{const r=await fetch(officialUrl,{headers:{"user-agent":"AIAI-editorial/1.0"},signal:AbortSignal.timeout(9000)});if(!r.ok)throw Error("HTTP "+r.status);let html=await r.text();
- const text=html.replace(/<[^>]*>/g," ").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/&quot;/g, String.fromCharCode(34)).replace(/&#39;/g,String.fromCharCode(39)).replace(/\\s+/g," ").trim();
+ const text=html.replace(/<[^>]*>/g," ").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/&quot;/g, String.fromCharCode(34)).replace(/&#39;/g,String.fromCharCode(39)).replace(/\s+/g," ").trim();
  if(text.length<500)throw Error("공식 문서 본문 확인 실패");
  sections.push("OpenAI 공식 ChatGPT 릴리스 노트 실시간 조회 "+now()+"\n출처: "+officialUrl+"\n"+text.slice(0,14000));
  }catch(err){return json({error:"OpenAI 공식 릴리스 노트를 가져오지 못했습니다. 관리자 참고자료에 공식 URL 또는 원문을 입력해 주세요. "+String(err)},502)}
