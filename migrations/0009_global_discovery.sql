@@ -1,3 +1,1 @@
--- This migration is intentionally a no-op. The Worker applies additive schema changes
--- idempotently at runtime before API requests and scheduled jobs.
--- Do not add ALTER TABLE statements here; runtime bootstrap checks existing columns first.
+-- Additive schema is applied idempotently by Worker ensureSchema(). Existing services remain is_new=0; future registrations receive is_new=1 and provenance.
