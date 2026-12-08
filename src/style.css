@@ -144,3 +144,5 @@
 
 .insights-shell header nav a{font-size:12px;color:#77796f;text-decoration:none;padding:12px 0}
 .insights-shell header nav a.on{color:#252923;border-bottom:2px solid #b64b38}
+
+.adm-cards{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}.adm-cards article b{font-variant-numeric:tabular-nums}.adm-panel>p{font-size:12px;color:#77796f;line-height:1.8}.adm-table-wrap td{max-width:260px;overflow-wrap:anywhere}
